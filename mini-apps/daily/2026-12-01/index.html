@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product Listing Quality Coach</title>
+<style>
+:root{--bg:#f5efe1;--ink:#25342f;--green:#0b8069;--soft:#e4eee7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px Tahoma,Arial,sans-serif;padding:24px}main{max-width:900px;margin:auto}.card{background:#fffdf7;border:1px solid #d7e4da;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 25px #153b2610}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}label{display:block;margin:8px 0 5px;color:#49655b}input,textarea,select,button{width:100%;padding:12px;border-radius:10px;font:inherit}input,textarea,select{border:1px solid #bdd0c4;background:#fff;color:#25342f}button{background:var(--green);color:white;border:0;font-weight:bold;cursor:pointer}.muted{color:#61776c}.score{font-size:2rem;color:var(--green);font-weight:bold}.pill{display:inline-block;background:var(--soft);border-radius:20px;padding:6px 12px;margin:4px}
+</style></head><body><main><h1>Daramadsazan · Product Listing Quality Coach</h1><p class="muted">چک‌لیست کامل‌بودن اطلاعات پیش از انتشار محصول</p>
+<div class="card"><b>نمونه محلی — بدون فروش واقعی</b><p>این ابزار فقط متن واردشده را در همین صفحه بررسی می‌کند. کاتالوگ، موجودی، سفارش، پرداخت و کمیسیون ایجاد نمی‌شود. صحت ادعاهای محصول را خود فروشنده بررسی کند.</p></div>
+<section class="card"><h2>مشخصات محصول</h2><div class="grid">
+<div><label for="title">نام محصول</label><input id="title" placeholder="مثلاً چراغ رومیزی"></div>
+<div><label for="category">دسته</label><select id="category"><option>دکور خانه</option><option>پوشاک</option><option>لوازم جانبی</option><option>سایر</option></select></div>
+<div><label for="material">جنس / مواد</label><input id="material"></div><div><label for="size">ابعاد / اندازه</label><input id="size"></div>
+<div><label for="warranty">ضمانت / شرایط خدمات</label><input id="warranty"></div><div><label for="delivery">روش یا بازه تحویل</label><input id="delivery"></div></div>
+<label for="description">توضیحات و مزیت‌های قابل اثبات</label><textarea id="description" rows="4" placeholder="ویژگی‌های واقعی و قابل بررسی را بنویسید"></textarea>
+<p><button id="audit">بررسی کامل‌بودن</button></p></section>
+<section class="card"><div class="score" id="score">۰ / ۶</div><div id="result" aria-live="polite">برای شروع، اطلاعات محصول را وارد و بررسی کنید.</div><h3>پیش‌نمایش کارت</h3><div id="preview" class="pill">نام محصول هنوز وارد نشده است</div><button id="copy">کپی متن پیش‌نویس</button></section>
+</main><script>
+const $=id=>document.getElementById(id);const fields=["title","description","material","size","warranty","delivery"];
+function audit(){const missing=fields.filter(id=>!$(id).value.trim());const score=fields.length-missing.length;$("score").textContent=score+" / "+fields.length;$("result").textContent=missing.length?"موارد نیازمند تکمیل: "+missing.map(id=>({title:"نام محصول",description:"توضیحات",material:"جنس",size:"ابعاد",warranty:"ضمانت",delivery:"تحویل"}[id])).join("، "):"اطلاعات پایه تکمیل شده است؛ این نتیجه تأیید صحت یا انطباق قانونی نیست.";$("preview").textContent=($("title").value||"نام محصول") +" · "+$("category").value+" · "+($("material").value||"جنس نامشخص")}
+function draft(){return ["نام: "+$("title").value,"دسته: "+$("category").value,"توضیحات: "+$("description").value,"جنس: "+$("material").value,"ابعاد: "+$("size").value,"ضمانت: "+$("warranty").value,"تحویل: "+$("delivery").value].join("\n")}
+$("audit").addEventListener("click",audit);$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(draft());$("result").textContent="پیش‌نویس برای کپی آماده شد."}catch(e){$("result").textContent="کپی خودکار در این مرورگر در دسترس نیست؛ متن را دستی انتخاب کنید."}});audit();
+</script></body></html>
