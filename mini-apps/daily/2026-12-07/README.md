@@ -24,3 +24,7 @@ Cards exported, caption copy rate, time-to-create, 7-day repeat use.
 - EMARKETER Affiliate Marketing Ecosystem Trends 2026: https://www.emarketer.com/content/affiliate-marketing-ecosystem-trends-2026
 - Shopify affiliate trends: https://www.shopify.com/blog/affiliate-marketing-statistics
 These support broad creator-commerce relevance, not demand for this specific feature. Validate with 8–12 merchants.
+
+
+## زمان رسیدن به درآمد — فرضیه قابل آزمون
+برآورد زمان تا نخستین درآمد (فرضیه): ۲ تا ۴ هفته برای فروش احتمالی قالب دیجیتال پس از مصاحبه و تست پرداخت‌پذیری؛ درآمد از خود کاتالوگ یا referral فعلی فرض نمی‌شود.
